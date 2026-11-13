@@ -1,4 +1,6 @@
 const express = require("express")
+const db = require("./database/database")
+
 require("dotenv").config()
 
 const app = express()
