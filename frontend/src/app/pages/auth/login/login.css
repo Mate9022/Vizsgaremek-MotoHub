@@ -1,0 +1,148 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background: #0b0b0d;
+    color: #f5f5f5;
+}
+
+.auth-card {
+    width: min(440px, 100%);
+    padding: 42px;
+    background: #151519;
+    border: 1px solid #29292f;
+    border-radius: 18px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.auth-logo {
+    display: block;
+    margin-bottom: 48px;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-header span {
+    color: #ff6b00;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.auth-header h1 {
+    margin: 12px 0;
+    font-size: 36px;
+    letter-spacing: -1px;
+}
+
+.auth-header p {
+    margin: 0 0 32px;
+    color: #a7a7ad;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d9d9de;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border: 1px solid #333338;
+    border-radius: 8px;
+    outline: none;
+    background: #101014;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.form-group input::placeholder {
+    color: #66666d;
+}
+
+.form-group input:focus {
+    border-color: #ff6b00;
+}
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 8px 0 28px;
+    font-size: 13px;
+}
+
+.form-options a {
+    color: #ff6b00;
+    text-decoration: none;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a7a7ad;
+}
+
+.remember input {
+    accent-color: #ff6b00;
+}
+
+.auth-card form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #ff6b00;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-card form button:hover {
+    background: #ff7a1a;
+}
+
+.auth-footer {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 28px;
+    color: #77777e;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #ff6b00;
+    text-decoration: none;
+}
+
+@media (max-width: 520px) {
+    .auth-page {
+        padding: 24px 16px;
+    }
+
+    .auth-card {
+        padding: 30px 24px;
+    }
+
+    .form-options {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

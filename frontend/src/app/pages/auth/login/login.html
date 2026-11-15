@@ -1,0 +1,49 @@
+<div class="auth-page">
+    <div class="auth-card">
+        <a class="auth-logo" routerLink="/">MotoHub</a>
+
+        <div class="auth-header">
+            <span>ÜDV ÚJRA</span>
+            <h1>Bejelentkezés</h1>
+            <p>Jelentkezz be a MotoHub fiókodba.</p>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label for="email">E-mail cím</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="pelda@email.hu"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Jelszó</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                >
+            </div>
+
+            <div class="form-options">
+                <label class="remember">
+                    <input type="checkbox">
+                    <span>Emlékezz rám</span>
+                </label>
+
+                <a routerLink="/elfelejtett-jelszo">
+                    Elfelejtetted a jelszavad?
+                </a>
+            </div>
+
+            <button type="submit">Bejelentkezés</button>
+        </form>
+
+        <div class="auth-footer">
+            <span>Még nincs fiókod?</span>
+            <a routerLink="/regisztracio">Regisztráció</a>
+        </div>
+    </div>
+</div>
