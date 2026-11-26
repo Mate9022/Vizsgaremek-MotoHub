@@ -1,0 +1,60 @@
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a routerLink="/">MotoHub</a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <span class="nav-section-title">FŐMENÜ</span>
+
+            <a class="nav-item active" routerLink="/dashboard">
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-item" routerLink="/work-orders">
+                <span>Munkalapok</span>
+            </a>
+
+            <a class="nav-item" routerLink="/customers">
+                <span>Ügyfelek</span>
+            </a>
+
+            <a class="nav-item" routerLink="/motorcycles">
+                <span>Motorok</span>
+            </a>
+
+            <span class="nav-section-title">RENDSZER</span>
+
+            <a class="nav-item" routerLink="/settings">
+                <span>Beállítások</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">MG</div>
+
+            <div class="user-info">
+                <strong>Gergő</strong>
+                <span>Adminisztrátor</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">MotoHub</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <button type="button">Értesítések</button>
+                <a routerLink="/settings">Profil</a>
+            </div>
+        </header>
+
+        <section class="page-content">
+            <router-outlet></router-outlet>
+        </section>
+    </main>
+</div>

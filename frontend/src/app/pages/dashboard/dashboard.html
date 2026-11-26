@@ -1,0 +1,116 @@
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div>
+            <span class="page-label">ÁTTEKINTÉS</span>
+            <h2>Jó reggelt, Gergő!</h2>
+            <p>Itt láthatod a műhely aktuális állapotát.</p>
+        </div>
+
+        <a class="new-work-order" routerLink="/work-orders/new">
+            + Új munkalap
+        </a>
+    </div>
+
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span>Aktív munkalapok</span>
+            <strong>12</strong>
+            <small>Jelenleg folyamatban</small>
+        </article>
+
+        <article class="stat-card">
+            <span>Mai munkalapok</span>
+            <strong>5</strong>
+            <small>Ma esedékes</small>
+        </article>
+
+        <article class="stat-card">
+            <span>Ügyfelek</span>
+            <strong>148</strong>
+            <small>Összes regisztrált ügyfél</small>
+        </article>
+
+        <article class="stat-card">
+            <span>Motorok</span>
+            <strong>173</strong>
+            <small>Nyilvántartott motorkerékpár</small>
+        </article>
+    </div>
+
+    <div class="dashboard-grid">
+        <section class="dashboard-card">
+            <div class="card-header">
+                <div>
+                    <span class="card-label">MUNKALAPOK</span>
+                    <h3>Legutóbbi munkalapok</h3>
+                </div>
+
+                <a routerLink="/work-orders">Összes megtekintése</a>
+            </div>
+
+            <div class="work-order-list">
+                <div class="work-order">
+                    <div>
+                        <strong>#MH-1024</strong>
+                        <span>Kovács Péter · Yamaha MT-07</span>
+                    </div>
+
+                    <span class="status in-progress">Folyamatban</span>
+                </div>
+
+                <div class="work-order">
+                    <div>
+                        <strong>#MH-1023</strong>
+                        <span>Nagy Bence · Honda CB650R</span>
+                    </div>
+
+                    <span class="status waiting">Várakozik</span>
+                </div>
+
+                <div class="work-order">
+                    <div>
+                        <strong>#MH-1022</strong>
+                        <span>Tóth Dávid · Suzuki GSX-R750</span>
+                    </div>
+
+                    <span class="status completed">Kész</span>
+                </div>
+
+                <div class="work-order">
+                    <div>
+                        <strong>#MH-1021</strong>
+                        <span>Szabó Ádám · Kawasaki Z900</span>
+                    </div>
+
+                    <span class="status in-progress">Folyamatban</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="dashboard-card">
+            <div class="card-header">
+                <div>
+                    <span class="card-label">GYORS MŰVELETEK</span>
+                    <h3>Mit szeretnél csinálni?</h3>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <a routerLink="/work-orders/new">
+                    <strong>Új munkalap</strong>
+                    <span>Új szervizmunka rögzítése</span>
+                </a>
+
+                <a routerLink="/customers/new">
+                    <strong>Új ügyfél</strong>
+                    <span>Ügyfél hozzáadása</span>
+                </a>
+
+                <a routerLink="/motorcycles/new">
+                    <strong>Új motor</strong>
+                    <span>Motorkerékpár rögzítése</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</div>
