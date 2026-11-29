@@ -1,0 +1,28 @@
+### Regisztráció
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Teszt Elek",
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Hiányzó mező
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Teszt Elek",
+    "email": "teszt2@example.com"
+}
+
+### Létező e-mail
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Másik Teszt",
+    "email": "teszt@example.com",
+    "password": "Masik1234"
+}
