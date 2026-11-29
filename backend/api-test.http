@@ -26,3 +26,38 @@ Content-Type: application/json
     "email": "teszt@example.com",
     "password": "Masik1234"
 }
+
+### Sikeres bejelentkezés
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Hibás jelszó
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "RosszJelszo123"
+}
+
+### Nem létező felhasználó
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "nincsilyen@example.com",
+    "password": "Teszt1234"
+}
+
+### Hiányzó jelszó
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com"
+}
