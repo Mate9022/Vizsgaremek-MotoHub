@@ -8,13 +8,15 @@
             <p>Jelentkezz be a MotoHub fiókodba.</p>
         </div>
 
-        <form>
+        <form (ngSubmit)="login()">
             <div class="form-group">
                 <label for="email">E-mail cím</label>
                 <input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="pelda@email.hu"
+                    [(ngModel)]="email"
                 >
             </div>
 
@@ -22,8 +24,10 @@
                 <label for="password">Jelszó</label>
                 <input
                     id="password"
+                    name="password"
                     type="password"
                     placeholder="••••••••"
+                    [(ngModel)]="password"
                 >
             </div>
 
@@ -33,7 +37,7 @@
                     <span>Emlékezz rám</span>
                 </label>
 
-                <a routerLink="/elfelejtett-jelszo">
+                <a routerLink="/forgot-password">
                     Elfelejtetted a jelszavad?
                 </a>
             </div>
@@ -41,9 +45,21 @@
             <button type="submit">Bejelentkezés</button>
         </form>
 
+        @if (successMessage()) {
+            <div class="success-message">
+                {{ successMessage() }}
+            </div>
+        }
+
+        @if (errorMessage()) {
+            <div class="error-message">
+                {{ errorMessage() }}
+            </div>
+        }
+
         <div class="auth-footer">
             <span>Még nincs fiókod?</span>
-            <a routerLink="/regisztracio">Regisztráció</a>
+            <a routerLink="/register">Regisztráció</a>
         </div>
     </div>
 </div>

@@ -14,4 +14,19 @@ export class Auth {
       password
     });
   }
+
+  login(email: string, password: string) {
+  return this.http.post<{
+    success: boolean;
+    message: string;
+    user: {
+      id: number;
+      name: string;
+      email: string;
+    };
+  }>('http://localhost:3000/api/auth/login', {
+    email,
+    password
+  });
+}
 }
