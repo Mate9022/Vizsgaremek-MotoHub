@@ -1,0 +1,17 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class Auth {
+  constructor(private http: HttpClient) {}
+
+  register(name: string, email: string, password: string) {
+    return this.http.post<{ success: boolean; message: string }>('http://localhost:3000/api/auth/register', {
+      name,
+      email,
+      password
+    });
+  }
+}
