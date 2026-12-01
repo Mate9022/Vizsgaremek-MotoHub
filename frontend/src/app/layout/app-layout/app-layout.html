@@ -34,9 +34,11 @@
             <div class="user-avatar">MG</div>
 
             <div class="user-info">
-                <strong>Gergő</strong>
+                <strong>{{ auth.currentUser?.name }}</strong>
                 <span>Adminisztrátor</span>
             </div>
+
+            <button type="button" (click)="logout()">Kijelentkezés</button>
         </div>
     </aside>
 

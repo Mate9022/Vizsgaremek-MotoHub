@@ -28,6 +28,7 @@ export class Login {
     this.auth.login(this.email, this.password).subscribe({
       next: (response) => {
   this.auth.currentUser = response.user;
+  localStorage.setItem('motohub_user', JSON.stringify(response.user));
   this.router.navigate(['/dashboard']);
 },
       error: (error) => {

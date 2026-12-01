@@ -5,13 +5,24 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class Auth {
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) {
+  const savedUser = localStorage.getItem('motohub_user');
+
+  if (savedUser) {
+    this.currentUser = JSON.parse(savedUser);
+  }
+}
 
   currentUser: {
   id: number;
   name: string;
   email: string;
 } | null = null;
+
+logout() {
+  this.currentUser = null;
+  localStorage.removeItem('motohub_user');
+}
 
   register(name: string, email: string, password: string) {
     return this.http.post<{ success: boolean; message: string }>('http://localhost:3000/api/auth/register', {
