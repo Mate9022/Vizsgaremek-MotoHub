@@ -27,6 +27,7 @@ export class Login {
 
     this.auth.login(this.email, this.password).subscribe({
       next: (response) => {
+  this.auth.currentUser = response.user;
   this.router.navigate(['/dashboard']);
 },
       error: (error) => {

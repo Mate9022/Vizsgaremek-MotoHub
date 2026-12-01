@@ -7,6 +7,12 @@ import { HttpClient } from '@angular/common/http';
 export class Auth {
   constructor(private http: HttpClient) {}
 
+  currentUser: {
+  id: number;
+  name: string;
+  email: string;
+} | null = null;
+
   register(name: string, email: string, password: string) {
     return this.http.post<{ success: boolean; message: string }>('http://localhost:3000/api/auth/register', {
       name,
