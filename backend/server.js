@@ -2,6 +2,7 @@ const express = require("express")
 const db = require("./database/database")
 const authRoutes = require("./routes/auth")
 const cors = require("cors")
+const customerRoutes = require("./routes/customers")
 
 require("dotenv").config()
 
@@ -13,6 +14,7 @@ app.use(cors({
     origin: "http://localhost:4200"
 }))
 app.use("/api/auth", authRoutes)
+app.use("/api/customers", customerRoutes)
 
 
 app.get("/api/health", (req, res) => {
