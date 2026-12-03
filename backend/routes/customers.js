@@ -113,4 +113,29 @@ router.put("/:id", (req, res) => {
     })
 })
 
+router.delete("/:id", (req, res) => {
+    const customer = db.prepare(`
+        SELECT id
+        FROM customers
+        WHERE id = ?
+    `).get(req.params.id)
+
+    if (!customer) {
+        return res.status(404).json({
+            success: false,
+            message: "Az ügyfél nem található"
+        })
+    }
+
+    db.prepare(`
+        DELETE FROM customers
+        WHERE id = ?
+    `).run(req.params.id)
+
+    res.json({
+        success: true,
+        message: "Ügyfél sikeresen törölve"
+    })
+})
+
 module.exports = router
