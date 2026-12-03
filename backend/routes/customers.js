@@ -44,4 +44,25 @@ router.post("/", (req, res) => {
     })
 })
 
+
+router.get("/:id", (req, res) => {
+    const customer = db.prepare(`
+        SELECT id, name, email, phone, address, created_at
+        FROM customers
+        WHERE id = ?
+    `).get(req.params.id)
+
+    if (!customer) {
+        return res.status(404).json({
+            success: false,
+            message: "Az ügyfél nem található"
+        })
+    }
+
+    res.json({
+        success: true,
+        customer
+    })
+})
+
 module.exports = router
