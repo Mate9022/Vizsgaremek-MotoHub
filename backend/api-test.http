@@ -61,3 +61,74 @@ Content-Type: application/json
 {
     "email": "teszt@example.com"
 }
+
+### Motorok listázása
+GET http://localhost:3000/api/motorcycles
+
+### Új motor létrehozása
+POST http://localhost:3000/api/motorcycles
+Content-Type: application/json
+
+{
+    "customer_id": 1,
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "year": 2022,
+    "license_plate": "ABC-123",
+    "vin": "JYARM123456789012"
+}
+
+### Tesztügyfél létrehozása
+POST http://localhost:3000/api/customers
+Content-Type: application/json
+
+{
+    "name": "Teszt Elek",
+    "email": "teszt@example.com",
+    "phone": "+36301234567",
+    "address": "Budapest"
+}
+
+### Új motor létrehozása
+POST http://localhost:3000/api/motorcycles
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "year": 2022,
+    "license_plate": "ABC-123",
+    "vin": "JYARM123456789012"
+}
+
+### Motorok listázása
+GET http://localhost:3000/api/motorcycles
+
+### Egyedi motor lekérdezése
+GET http://localhost:3000/api/motorcycles/1
+
+### Nem létező motor lekérdezése
+GET http://localhost:3000/api/motorcycles/999
+
+### Motor módosítása
+PUT http://localhost:3000/api/motorcycles/1
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "brand": "Yamaha",
+    "model": "MT-09",
+    "year": 2024,
+    "license_plate": "ABC-123",
+    "vin": "JYARM123456789012"
+}
+
+### Motor törlése
+DELETE http://localhost:3000/api/motorcycles/1
+
+### Nem létező motor törlése
+DELETE http://localhost:3000/api/motorcycles/999
+
+### Motorok listázása törlés után
+GET http://localhost:3000/api/motorcycles
