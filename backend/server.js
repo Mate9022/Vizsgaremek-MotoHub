@@ -6,6 +6,7 @@ const authRoutes = require("./routes/auth")
 
 const customerRoutes = require("./routes/customers")
 const motorcycleRoutes = require("./routes/motorcycles")
+const workOrderRoutes = require("./routes/workOrders")
 
 require("dotenv").config()
 
@@ -20,7 +21,7 @@ app.use(cors({
 app.use("/api/auth", authRoutes)
 app.use("/api/customers", customerRoutes)
 app.use("/api/motorcycles", motorcycleRoutes)
-
+app.use("/api/work-orders", workOrderRoutes)
 
 app.get("/api/health", (req, res) => {
     res.json({

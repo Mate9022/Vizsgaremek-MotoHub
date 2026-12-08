@@ -70,12 +70,12 @@ POST http://localhost:3000/api/motorcycles
 Content-Type: application/json
 
 {
-    "customer_id": 1,
+    "customer_id": 2,
     "brand": "Yamaha",
     "model": "MT-07",
     "year": 2022,
     "license_plate": "ABC-123",
-    "vin": "JYARM123456789012"
+    "vin": "TEST123456789"
 }
 
 ### Tesztügyfél létrehozása
@@ -132,3 +132,97 @@ DELETE http://localhost:3000/api/motorcycles/999
 
 ### Motorok listázása törlés után
 GET http://localhost:3000/api/motorcycles
+
+### Munkalap létrehozása
+POST http://localhost:3000/api/work-orders
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Éves szerviz",
+    "description": "Általános karbantartás",
+    "work_description": "Olajcsere, olajszűrő csere, fékellenőrzés",
+    "labor_cost": 15000,
+    "parts_cost": 12000
+}
+
+### Munkalap lekérdezése ID alapján
+GET http://localhost:3000/api/work-orders/1
+
+### Nem létező munkalap lekérdezése
+GET http://localhost:3000/api/work-orders/999
+
+### Munkalap módosítása
+PUT http://localhost:3000/api/work-orders/1
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Éves szerviz - módosítva",
+    "description": "Teljes körű éves karbantartás",
+    "work_description": "Motorolajcsere, olajszűrő csere, fékbetétek ellenőrzése",
+    "status": "in_progress",
+    "labor_cost": 18000,
+    "parts_cost": 15000
+}
+
+### Munkalap befejezése
+PUT http://localhost:3000/api/work-orders/1
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Éves szerviz - módosítva",
+    "description": "Teljes körű éves karbantartás",
+    "work_description": "Motorolajcsere, olajszűrő csere, fékbetétek ellenőrzése",
+    "status": "completed",
+    "labor_cost": 18000,
+    "parts_cost": 15000
+}
+
+### Munkalap törlése
+DELETE http://localhost:3000/api/work-orders/1
+
+### Hibás munkalap létrehozása - negatív költség
+POST http://localhost:3000/api/work-orders
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Teszt munkalap",
+    "labor_cost": -5000,
+    "parts_cost": 12000
+}
+
+### Hibás munkalap módosítása - negatív költség
+PUT http://localhost:3000/api/work-orders/2
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Éves szerviz",
+    "status": "in_progress",
+    "labor_cost": -1000,
+    "parts_cost": 12000
+}
+
+
+
+### Munkalap adatainak helyreállítása
+
+PUT http://localhost:3000/api/work-orders/2
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Éves szerviz",
+    "status": "in_progress",
+    "labor_cost": 18000,
+    "parts_cost": 12000
+}
