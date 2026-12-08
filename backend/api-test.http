@@ -214,7 +214,6 @@ Content-Type: application/json
 
 
 ### Munkalap adatainak helyreállítása
-
 PUT http://localhost:3000/api/work-orders/2
 Content-Type: application/json
 
@@ -226,3 +225,37 @@ Content-Type: application/json
     "labor_cost": 18000,
     "parts_cost": 12000
 }
+
+### Érvénytelen munkalap státusz tesztelése
+PUT http://localhost:3000/api/work-orders/2
+Content-Type: application/json
+
+{
+    "customer_id": 2,
+    "motorcycle_id": 2,
+    "title": "Éves szerviz",
+    "status": "invalid_status",
+    "labor_cost": 18000,
+    "parts_cost": 12000
+}
+
+### Összes munkalap lekérése
+GET http://localhost:3000/api/work-orders
+
+### Keresés munkalapazonosító alapján
+GET http://localhost:3000/api/work-orders?search=2
+
+### Keresés Yamaha motorokra
+GET http://localhost:3000/api/work-orders?search=Yamaha
+
+### Keresés ügyfél neve alapján
+GET http://localhost:3000/api/work-orders?search=Elek
+
+### Folyamatban lévő munkalapok
+GET http://localhost:3000/api/work-orders?status=in_progress
+
+### Yamaha motorok folyamatban lévő munkalapjai
+GET http://localhost:3000/api/work-orders?search=Yamaha&status=in_progress
+
+### Érvénytelen státusz tesztelése
+GET http://localhost:3000/api/work-orders?status=invalid_status
