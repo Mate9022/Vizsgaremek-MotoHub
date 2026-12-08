@@ -259,3 +259,59 @@ GET http://localhost:3000/api/work-orders?search=Yamaha&status=in_progress
 
 ### Érvénytelen státusz tesztelése
 GET http://localhost:3000/api/work-orders?status=invalid_status
+
+
+### Munkalapok szűrése kezdő dátum alapján
+GET http://localhost:3000/api/work-orders?date_from=2026-12-01
+
+### Munkalapok szűrése záró dátum alapján
+GET http://localhost:3000/api/work-orders?date_to=2026-12-08
+
+### Munkalapok szűrése dátumtartomány alapján
+GET http://localhost:3000/api/work-orders?date_from=2026-12-01&date_to=2026-12-08
+
+### Keresés és dátumszűrés együtt
+GET http://localhost:3000/api/work-orders?search=Yamaha&date_from=2026-12-01&date_to=2026-12-08
+
+### Státusz és dátumszűrés együtt
+GET http://localhost:3000/api/work-orders?status=in_progress&date_from=2026-12-01&date_to=2026-12-08
+
+### Érvénytelen dátum tesztelése
+GET http://localhost:3000/api/work-orders?date_from=2026-02-31
+
+### Hibás dátumformátum tesztelése
+GET http://localhost:3000/api/work-orders?date_from=2026/12/01
+
+### Fordított dátumtartomány tesztelése
+GET http://localhost:3000/api/work-orders?date_from=2026-12-08&date_to=2026-12-01
+
+
+### Első oldal, alapértelmezett 10 rekord
+GET http://localhost:3000/api/work-orders?page=1
+
+### Második oldal
+GET http://localhost:3000/api/work-orders?page=2
+
+### Első oldal, 5 rekord
+GET http://localhost:3000/api/work-orders?page=1&limit=5
+
+### Harmadik oldal, 5 rekord
+GET http://localhost:3000/api/work-orders?page=3&limit=5
+
+### Lapozás kereséssel
+GET http://localhost:3000/api/work-orders?search=Yamaha&page=1&limit=5
+
+### Lapozás státuszszűréssel
+GET http://localhost:3000/api/work-orders?status=in_progress&page=1&limit=5
+
+### Érvénytelen oldalszám
+GET http://localhost:3000/api/work-orders?page=0
+
+### Érvénytelen limit
+GET http://localhost:3000/api/work-orders?limit=101
+
+### Nem egész oldalszám
+GET http://localhost:3000/api/work-orders?page=abc
+
+### Backend teszt
+GET http://localhost:3000/api/health
