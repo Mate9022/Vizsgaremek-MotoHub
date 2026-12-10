@@ -5,4 +5,6 @@ const dbPath = path.join(__dirname, "motohub.db")
 
 const db = new Database(dbPath)
 
+db.pragma("foreign_keys = ON")
+
 module.exports = db
