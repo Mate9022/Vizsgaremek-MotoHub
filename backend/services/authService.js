@@ -1,5 +1,7 @@
+
 const db = require("../database/database")
 const bcrypt = require("bcrypt")
+const jwt = require("jsonwebtoken")
 
 const getUserByEmail = (email) => {
     return db.prepare(`
@@ -48,10 +50,24 @@ const login = async ({ email, password }) => {
         return null
     }
 
+    const token = jwt.sign(
+        {
+            id: user.id,
+            email: user.email
+        },
+        process.env.JWT_SECRET,
+        {
+            expiresIn: process.env.JWT_EXPIRES_IN || "1d"
+        }
+    )
+
     return {
-        id: user.id,
-        name: user.name,
-        email: user.email
+        token,
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email
+        }
     }
 }
 

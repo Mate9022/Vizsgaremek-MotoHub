@@ -69,12 +69,13 @@ const login = async (req, res) => {
                 success: false,
                 message: "Hibás e-mail cím vagy jelszó"
             })
-        }
+      w  }
 
         return res.status(200).json({
             success: true,
             message: "Sikeres bejelentkezés",
-            user
+            token: user.token,
+            user: user.user
         })
     } catch (error) {
         return res.status(500).json({

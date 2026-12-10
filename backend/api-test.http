@@ -315,3 +315,135 @@ GET http://localhost:3000/api/work-orders?page=abc
 
 ### Backend teszt
 GET http://localhost:3000/api/health
+
+
+### Regisztráció
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Teszt Elek",
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Hiányzó mező
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Teszt Elek",
+    "email": "teszt2@example.com"
+}
+
+### Létező e-mail
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Másik Teszt",
+    "email": "teszt@example.com",
+    "password": "Masik1234"
+}
+
+### Sikeres bejelentkezés
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Hibás jelszó
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "RosszJelszo123"
+}
+
+### Nem létező felhasználó
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "nincsilyen@example.com",
+    "password": "Teszt1234"
+}
+
+### Hiányzó jelszó
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com"
+}
+
+### Sikeres bejelentkezés JWT tokennel
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Bejelentkezés
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Felhasználó lekérdezése tokennel
+GET http://localhost:3000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN6dEBleGFtcGxlLmNvbSIsImlhdCI6MTc5Njg5MDk5NCwiZXhwIjoxNzk2OTc3Mzk0fQ.liproSw3Nfvrv2Q0GSeyFTpmxDMDQKYzwZ8jJeeAGng
+
+### Felhasználó lekérdezése token nélkül
+GET http://localhost:3000/api/auth/me
+
+### Backend állapotának ellenőrzése
+GET http://localhost:3000/api/health
+
+### Ügyfelek lekérése token nélkül
+GET http://localhost:3000/api/customers
+
+### Motorok lekérése token nélkül
+GET http://localhost:3000/api/motorcycles
+
+### Munkalapok lekérése token nélkül
+GET http://localhost:3000/api/work-orders
+
+### Bejelentkezés
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "Teszt1234"
+}
+
+### Ügyfelek lekérése JWT-vel
+GET http://localhost:3000/api/customers
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN6dEBleGFtcGxlLmNvbSIsImlhdCI6MTc5Njg5MDk5NCwiZXhwIjoxNzk2OTc3Mzk0fQ.liproSw3Nfvrv2Q0GSeyFTpmxDMDQKYzwZ8jJeeAGng
+
+### Motorok lekérése JWT-vel
+GET http://localhost:3000/api/motorcycles
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN6dEBleGFtcGxlLmNvbSIsImlhdCI6MTc5Njg5MDk5NCwiZXhwIjoxNzk2OTc3Mzk0fQ.liproSw3Nfvrv2Q0GSeyFTpmxDMDQKYzwZ8jJeeAGng
+
+### Munkalapok lekérése JWT-vel
+GET http://localhost:3000/api/work-orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN6dEBleGFtcGxlLmNvbSIsImlhdCI6MTc5Njg5MDk5NCwiZXhwIjoxNzk2OTc3Mzk0fQ.liproSw3Nfvrv2Q0GSeyFTpmxDMDQKYzwZ8jJeeAGng
+
+### Nem létező végpont
+GET http://localhost:3000/api/nemletezo
+
+### Ügyfelek token nélkül
+GET http://localhost:3000/api/customers
+
+### Backend állapot
+GET http://localhost:3000/api/health
