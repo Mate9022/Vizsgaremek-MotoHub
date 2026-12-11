@@ -447,3 +447,18 @@ GET http://localhost:3000/api/customers
 
 ### Backend állapot
 GET http://localhost:3000/api/health
+
+### Ügyfelek hitelesítés nélkül
+GET http://localhost:3000/api/customers
+
+### Nem létező végpont
+GET http://localhost:3000/api/nemletezo
+
+### Bejelentkezési rate limiter teszt
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "teszt@example.com",
+    "password": "HibasJelszo123"
+}
