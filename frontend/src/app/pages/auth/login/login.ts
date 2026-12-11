@@ -16,10 +16,9 @@ export class Login {
   errorMessage = signal('');
 
   constructor(
-  private auth: Auth,
-  private router: Router
-) {}
-
+    private auth: Auth,
+    private router: Router
+  ) {}
 
   login() {
     this.successMessage.set('');
@@ -27,12 +26,14 @@ export class Login {
 
     this.auth.login(this.email, this.password).subscribe({
       next: (response) => {
-  this.auth.currentUser = response.user;
-  localStorage.setItem('motohub_user', JSON.stringify(response.user));
-  this.router.navigate(['/dashboard']);
-},
+        this.auth.saveSession(response.token, response.user);
+        this.successMessage.set('Sikeres bejelentkezés!');
+        this.router.navigate(['/dashboard']);
+      },
       error: (error) => {
-        this.errorMessage.set(error.error?.message || 'Hiba történt a bejelentkezés során');
+        this.errorMessage.set(
+          error.error?.message || 'Hiba történt a bejelentkezés során'
+        );
       },
     });
   }
